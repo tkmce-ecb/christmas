@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa · Organiser</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:"DM Sans",system-ui,sans-serif;background:#f6f1e6;color:#22302c;margin:0;padding:24px}
+    main{max-width:760px;margin:0 auto}
+    #lock{position:fixed;inset:0;background:#f6f1e6;display:flex;align-items:center;justify-content:center;z-index:9999;padding:24px}
+    #lock .box{background:#fff;border:1px solid #e5dcc8;border-radius:14px;padding:24px;max-width:360px;width:100%}
+    #lock h2{margin:0 0 8px}
+    #lock p{margin:0 0 14px;opacity:.75;font-size:.92rem}
+    #lock input{width:100%;box-sizing:border-box;margin-bottom:10px}
+    #lock .err{color:#b3263a;font-size:.9rem;min-height:1.2em;margin-top:8px}
+    h1{margin:0 0 6px;font-size:1.8rem}
+    p.lead{margin:0 0 20px;opacity:.75}
+    .card{background:#fff;border:1px solid #e5dcc8;border-radius:14px;padding:18px;margin:14px 0}
+    h2{margin:0 0 12px;font-size:1.05rem}
+    button{font:600 .95rem "DM Sans",sans-serif;padding:10px 14px;border-radius:10px;border:1px solid #cbbfa3;background:#12342c;color:#fff;cursor:pointer}
+    button.secondary{background:#fff;color:#22302c}
+    button.danger{background:#b3263a;border-color:#b3263a}
+    button.small{padding:6px 10px;font-size:.85rem}
+    button:disabled{opacity:.6;cursor:wait}
+    input{font:500 .95rem "DM Sans",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #d5c9ad}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    #log{white-space:pre-wrap;background:#fbf8f1;border:1px solid #eadfca;border-radius:10px;padding:12px;min-height:48px;margin-top:10px}
+    table{width:100%;border-collapse:collapse;font-size:.92rem}
+    th,td{padding:8px 6px;border-bottom:1px solid #eee4cf;text-align:left;vertical-align:middle}
+    .muted{opacity:.7;font-size:.9rem}
+    code{background:#f3ecdc;padding:2px 6px;border-radius:6px}
+  </style>
+</head>
+<body>
+<div id="lock">
+  <div class="box">
+    <h2>Organiser access</h2>
+    <p id="lockClass">Enter the class admin password to continue.</p>
+    <input id="adminPw" type="password" placeholder="Password" autocomplete="current-password">
+    <button id="unlockBtn">Unlock</button>
+    <div id="lockErr" class="err"></div>
+  </div>
+</div>
+<main id="adminMain" style="display:none">
+  <h1>Secret Santa — Organiser</h1>
+  <p class="lead">Class: <strong id="className"></strong> <span class="muted" id="classIdLabel"></span></p>
+
+  <div class="card">
+    <h2>Student link</h2>
+    <p class="muted">Share this link with students in this class.</p>
+    <input id="studentLink" readonly style="width:100%;box-sizing:border-box">
+  </div>
+
+  <div class="card">
+    <h2>Theme / design</h2>
+    <p class="muted">Pick a preset or customize colors. Preview updates live, then click Save.</p>
+
+    <div id="presetRow" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"></div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;align-items:start">
+      <div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+          <label>Background dark
+            <div style="display:flex;gap:8px;align-items:center"><input id="th_bg1c" type="color" value="#0b1d1a" style="width:48px;padding:2px;height:42px"><input id="th_bg1" placeholder="#0b1d1a" style="flex:1"></div>
+          </label>
+          <label>Background green
+            <div style="display:flex;gap:8px;align-items:center"><input id="th_bg2c" type="color" value="#12342c" style="width:48px;padding:2px;height:42px"><input id="th_bg2" placeholder="#12342c" style="flex:1"></div>
+          </label>
+          <label>Accent / gold
+            <div style="display:flex;gap:8px;align-items:center"><input id="th_accentc" type="color" value="#e9b95b" style="width:48px;padding:2px;height:42px"><input id="th_accent" placeholder="#e9b95b" style="flex:1"></div>
+          </label>
+          <label>Button color
+            <div style="display:flex;gap:8px;align-items:center"><input id="th_berryc" type="color" value="#b3263a" style="width:48px;padding:2px;height:42px"><input id="th_berry" placeholder="#b3263a" style="flex:1"></div>
+          </label>
+          <label>Card color
+            <div style="display:flex;gap:8px;align-items:center"><input id="th_creamc" type="color" value="#fbf5e9" style="width:48px;padding:2px;height:42px"><input id="th_cream" placeholder="#fbf5e9" style="flex:1"></div>
+          </label>
+          <label>Subtitle<input id="th_subtitle" placeholder="One classmate. One gift. Keep it secret."></label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="th_snow" checked style="width:auto"> Show snow</label>
+          <button id="saveThemeBtn" class="secondary">Save theme</button>
+          <button id="resetThemeBtn" class="secondary">Reset to default</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="muted" style="margin-bottom:8px">Preview</div>
+        <div id="preview" style="border-radius:16px;padding:18px 14px;border:1px solid #ddd;background:linear-gradient(180deg,#12342c,#0b1d1a);min-height:260px">
+          <div style="text-align:center;color:#fbf5e9;font-family:Georgia,serif">
+            <div id="pvLabel" style="font-size:12px;opacity:.8;letter-spacing:.04em;color:#e9b95b">YOUR CLASS · SECRET SANTA</div>
+            <div style="font-size:34px;line-height:1.1;margin:8px 0">Secret <span id="pvAccent" style="color:#e9b95b;font-style:italic">Santa</span></div>
+            <div id="pvSub" style="font-size:12px;opacity:.85;margin-bottom:14px">One classmate. One gift. Keep it secret.</div>
+          </div>
+          <div id="pvCard" style="background:#fbf5e9;color:#22302c;border-radius:14px;padding:14px;box-shadow:0 10px 20px rgba(0,0,0,.15)">
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">Your full name</div>
+            <div style="height:34px;border-radius:8px;background:#fff;border:1px solid #d5c9ad;margin-bottom:10px"></div>
+            <div id="pvBtn" style="height:38px;border-radius:10px;background:#b3263a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">Count me in</div>
+          </div>
+          <div id="pvSnow" style="text-align:center;color:#fff;opacity:.7;font-size:12px;margin-top:10px">❄ snow on</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Registered students</h2>
+    <p class="muted">Review names. If you see an unknown/fake name, remove it.</p>
+    <div class="row">
+      <button id="refreshBtn" class="secondary">Refresh list</button>
+      <span id="count" class="muted"></span>
+    </div>
+    <div id="list" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Make the draw</h2>
+    <p class="muted">Run this once when everyone has registered. Each person gets one random friend.</p>
+    <div class="row"><button id="drawBtn">Make draw</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Start over</h2>
+    <p class="muted">Erases all registrations and assignments for this class.</p>
+    <div class="row"><button id="clearBtn" class="danger">Start over</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Status</h2>
+    <div id="log">Ready.</div>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const log = (msg) => { $("log").textContent = msg; console.log(msg); };
+const params = new URLSearchParams(location.search);
+const classId = params.get("class");
+let adminToken = sessionStorage.getItem("santa_admin_token:" + classId) || "";
+
+async function api(path, body) {
+  const headers = { "Content-Type": "application/json" };
+  if (adminToken) headers.Authorization = "Bearer " + adminToken;
+  const res = await fetch(path, { method: "POST", headers, body: JSON.stringify(body || {}) });
+  const data = await res.json().catch(() => null);
+  if (!data) throw new Error("Server error.");
+  if (res.status === 401) {
+    adminToken = ""; sessionStorage.removeItem("santa_admin_token:" + classId);
+    $("adminMain").style.display = "none"; $("lock").style.display = "flex";
+    throw new Error(data.message || "Admin login required.");
+  }
+  if (!res.ok || data.ok === false) throw new Error(data.message || "Request failed.");
+  return data;
+}
+async function apiGet(path) {
+  const headers = {};
+  if (adminToken) headers.Authorization = "Bearer " + adminToken;
+  const res = await fetch(path, { headers });
+  const data = await res.json().catch(() => null);
+  if (!data) throw new Error("Server error.");
+  if (res.status === 401) {
+    adminToken = ""; sessionStorage.removeItem("santa_admin_token:" + classId);
+    $("adminMain").style.display = "none"; $("lock").style.display = "flex";
+    throw new Error(data.message || "Admin login required.");
+  }
+  if (!res.ok || data.ok === false) throw new Error(data.message || "Request failed.");
+  return data;
+}
+
+function unlockAdmin() { $("lock").style.display = "none"; $("adminMain").style.display = ""; }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function loadClass() {
+  if (!classId) { $("lockClass").textContent = "Missing class link. Open this page from the class link."; return; }
+  const res = await fetch(`/api/classes/${encodeURIComponent(classId)}`);
+  const data = await res.json().catch(() => null);
+  if (!data || !data.ok) { $("lockClass").textContent = "Class not found."; return; }
+  $("className").textContent = data.class.name;
+  $("classIdLabel").textContent = `(${data.class.id})`;
+  $("studentLink").value = location.origin + `/class.html?class=${encodeURIComponent(classId)}`;
+  $("lockClass").textContent = `Enter the admin password for "${data.class.name}".`;
+  const pv = document.getElementById('pvLabel'); if (pv) pv.textContent = (data.class.name + ' · SECRET SANTA').toUpperCase();
+}
+
+async function tryUnlock() {
+  $("lockErr").textContent = "";
+  try {
+    const r = await api(`/api/classes/${encodeURIComponent(classId)}/admin/login`, { password: $("adminPw").value });
+    adminToken = r.token;
+    sessionStorage.setItem("santa_admin_token:" + classId, adminToken);
+    unlockAdmin();
+    refresh();
+    loadTheme();
+  } catch (e) { $("lockErr").textContent = e.message || "Wrong password."; }
+}
+$("unlockBtn").addEventListener("click", tryUnlock);
+$("adminPw").addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
+
+async function run(btn, fn) {
+  btn.disabled = true;
+  try { await fn(); } catch (e) { console.error(e); log("Error: " + (e.message || e)); }
+  finally { btn.disabled = false; }
+}
+
+const PRESETS = [
+  { name: "Classic", theme: { bg1:"#0b1d1a", bg2:"#12342c", accent:"#e9b95b", berry:"#b3263a", cream:"#fbf5e9", snow:true, subtitle:"One classmate. One gift. Keep it secret." } },
+  { name: "Candy Cane", theme: { bg1:"#4a0f16", bg2:"#8d1b2d", accent:"#ffd6d6", berry:"#ffffff", cream:"#fff7f7", snow:true, subtitle:"Sweet surprises, secret names." } },
+  { name: "Winter Blue", theme: { bg1:"#0a1a2b", bg2:"#163a5a", accent:"#9fd3ff", berry:"#2f7fd6", cream:"#f4f9ff", snow:true, subtitle:"A chilly little Christmas mystery." } },
+  { name: "Midnight Gold", theme: { bg1:"#14110d", bg2:"#2a2116", accent:"#f0c36a", berry:"#a06a1a", cream:"#fbf6ee", snow:false, subtitle:"One name. One gift. One secret." } },
+  { name: "Forest", theme: { bg1:"#0f1f14", bg2:"#1f4a2d", accent:"#d8e7a1", berry:"#7a4a2a", cream:"#f7f6ef", snow:true, subtitle:"A little gift from the woods." } },
+];
+
+function normHex(v, fallback) {
+  const s = String(v || "").trim();
+  return /^#[0-9a-fA-F]{6}$/.test(s) ? s : fallback;
+}
+
+function getThemeState() {
+  return {
+    bg1: $("th_bg1").value.trim() || "#0b1d1a",
+    bg2: $("th_bg2").value.trim() || "#12342c",
+    accent: $("th_accent").value.trim() || "#e9b95b",
+    berry: $("th_berry").value.trim() || "#b3263a",
+    cream: $("th_cream").value.trim() || "#fbf5e9",
+    subtitle: $("th_subtitle").value.trim() || "One classmate. One gift. Keep it secret.",
+    snow: $("th_snow").checked,
+  };
+}
+
+function applyPreview() {
+  const th = getThemeState();
+  $("preview").style.background = `linear-gradient(180deg, ${th.bg2}, ${th.bg1})`;
+  $("pvLabel").style.color = th.accent;
+  $("pvAccent").style.color = th.accent;
+  $("pvSub").textContent = th.subtitle;
+  $("pvCard").style.background = th.cream;
+  $("pvBtn").style.background = th.berry;
+  $("pvBtn").style.color = (th.berry.toLowerCase() === "#ffffff" || th.berry.toLowerCase() === "#fff7f7") ? "#8d1b2d" : "#fff";
+  $("pvSnow").style.display = th.snow ? "" : "none";
+  $("th_bg1c").value = normHex(th.bg1, "#0b1d1a");
+  $("th_bg2c").value = normHex(th.bg2, "#12342c");
+  $("th_accentc").value = normHex(th.accent, "#e9b95b");
+  $("th_berryc").value = normHex(th.berry, "#b3263a");
+  $("th_creamc").value = normHex(th.cream, "#fbf5e9");
+}
+
+function setThemeForm(theme) {
+  const th = theme || {};
+  $("th_bg1").value = th.bg1 || "";
+  $("th_bg2").value = th.bg2 || "";
+  $("th_accent").value = th.accent || "";
+  $("th_berry").value = th.berry || "";
+  $("th_cream").value = th.cream || "";
+  $("th_subtitle").value = th.subtitle || "";
+  $("th_snow").checked = th.snow !== false;
+  applyPreview();
+}
+
+function wireThemeInputs() {
+  const pairs = [["th_bg1","th_bg1c"],["th_bg2","th_bg2c"],["th_accent","th_accentc"],["th_berry","th_berryc"],["th_cream","th_creamc"]];
+  for (const [text, color] of pairs) {
+    $(color).addEventListener("input", () => { $(text).value = $(color).value; applyPreview(); });
+    $(text).addEventListener("input", () => { const v = $(text).value.trim(); if (/^#[0-9a-fA-F]{6}$/.test(v)) $(color).value = v; applyPreview(); });
+  }
+  $("th_subtitle").addEventListener("input", applyPreview);
+  $("th_snow").addEventListener("change", applyPreview);
+}
+
+function renderPresets() {
+  const row = $("presetRow");
+  row.innerHTML = "";
+  for (const p of PRESETS) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "secondary";
+    b.style.padding = "8px 10px";
+    b.style.display = "inline-flex";
+    b.style.alignItems = "center";
+    b.style.gap = "8px";
+    b.innerHTML = `<span style="width:14px;height:14px;border-radius:50%;background:${p.theme.berry};border:1px solid #ccc;display:inline-block"></span><span>${p.name}</span>`;
+    b.onclick = () => { setThemeForm(p.theme); log(`Preset "${p.name}" selected (click Save theme to apply).`); };
+    row.appendChild(b);
+  }
+}
+
+async function loadTheme() {
+  try {
+    const r = await (await fetch(`/api/classes/${encodeURIComponent(classId)}/theme`)).json();
+    setThemeForm((r && r.theme) || {});
+  } catch { applyPreview(); }
+}
+
+function themeFromForm() {
+  const g = (id) => $(id).value.trim();
+  const theme = { snow: $("th_snow").checked };
+  if (g("th_bg1")) theme.bg1 = g("th_bg1");
+  if (g("th_bg2")) theme.bg2 = g("th_bg2");
+  if (g("th_accent")) theme.accent = g("th_accent");
+  if (g("th_berry")) theme.berry = g("th_berry");
+  if (g("th_cream")) theme.cream = g("th_cream");
+  if (g("th_subtitle")) theme.subtitle = g("th_subtitle");
+  return theme;
+}
+
+$("saveThemeBtn").onclick = () => run($("saveThemeBtn"), async () => {
+  await api(`/api/classes/${encodeURIComponent(classId)}/admin/theme`, { theme: themeFromForm() });
+  log("Theme saved. Students will see it when they open the class link.");
+});
+
+$("resetThemeBtn").onclick = () => run($("resetThemeBtn"), async () => {
+  await api(`/api/classes/${encodeURIComponent(classId)}/admin/theme`, { theme: { snow: true } });
+  await loadTheme();
+  log("Theme reset to default.");
+});
+
+async function refresh() {
+  const r = await apiGet(`/api/classes/${encodeURIComponent(classId)}/admin/participants`);
+  const rows = r.participants || [];
+  $("count").textContent = `${rows.length} registered`;
+  if (rows.length === 0) { $("list").innerHTML = '<p class="muted">No one has registered yet.</p>'; log("No registrations yet."); return; }
+  let html = '<table><thead><tr><th>Name</th><th>Registered at</th><th></th></tr></thead><tbody>';
+  for (const p of rows) {
+    const when = p.registered_at ? new Date(p.registered_at).toLocaleString() : "";
+    html += `<tr><td>${escapeHtml(p.name || "")}</td><td>${escapeHtml(when)}</td><td><button class="danger small" data-remove="${p.id}">Remove</button></td></tr>`;
+  }
+  html += '</tbody></table>';
+  $("list").innerHTML = html;
+  $("list").querySelectorAll("[data-remove]").forEach((btn) => {
+    btn.addEventListener("click", () => run(btn, async () => {
+      if (!confirm("Remove this registration?")) return;
+      const r = await api(`/api/classes/${encodeURIComponent(classId)}/admin/remove`, { id: Number(btn.dataset.remove) });
+      log(r.message);
+      await refresh();
+    }));
+  });
+  log(`Found ${rows.length} registered students.`);
+}
+
+$("refreshBtn").onclick = () => run($("refreshBtn"), refresh);
+$("drawBtn").onclick = () => run($("drawBtn"), async () => { const r = await api(`/api/classes/${encodeURIComponent(classId)}/admin/draw`, {}); log(r.message); });
+$("clearBtn").onclick = () => run($("clearBtn"), async () => {
+  if (!confirm("Erase ALL registrations and assignments for this class?")) return;
+  if (!confirm("Really start over?")) return;
+  const r = await api(`/api/classes/${encodeURIComponent(classId)}/admin/clear`, {});
+  log(r.message); await refresh();
+});
+
+renderPresets();
+wireThemeInputs();
+applyPreview();
+loadClass().then(() => { if (adminToken) { unlockAdmin(); refresh().catch(()=>{}); loadTheme().catch(()=>{}); } });
+</script>
+</body>
+</html>

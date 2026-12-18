@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="garland" id="garland" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="batch" id="classLabel">Secret Santa</p>
+      <h1>Secret <em>Santa</em></h1>
+      <p class="sub">One classmate. One gift. Keep it secret.</p>
+    </header>
+
+    <section class="card" id="auth">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-register" aria-selected="true">Register</button>
+        <button type="button" role="tab" id="tab-login" aria-selected="false">Log in</button>
+      </div>
+
+      <form id="register" novalidate>
+        <label for="name">Your full name</label>
+        <input id="name" autocomplete="off" autocapitalize="words" placeholder="Your name" required>
+        <label for="pin1">Create a secret PIN (4 to 6 digits)</label>
+        <input id="pin1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required>
+        <label for="pin2">Type the PIN again</label>
+        <input id="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required>
+        <button class="primary">Count me in</button>
+        <p class="hint">Register only if you want to take part. Joining is your choice.</p>
+      </form>
+
+      <form id="login" novalidate hidden>
+        <label for="loginName">Your name</label>
+        <input id="loginName" autocomplete="off" autocapitalize="words" placeholder="Your name" required>
+        <label for="pin">Secret PIN</label>
+        <input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required>
+        <button class="primary">Find my friend</button>
+      </form>
+
+      <p class="msg" id="msg" role="status"></p>
+    </section>
+
+    <section class="card center" id="result" hidden>
+      <p class="hello">Ho ho, <strong id="me"></strong></p>
+      <div id="waiting" hidden>
+        <div class="bauble" aria-hidden="true">❄</div>
+        <p id="wait-text"></p>
+        <p class="hint">Registered so far: <strong id="count"></strong></p>
+      </div>
+      <div id="ready" hidden>
+        <p id="tap-text">Your friend is inside. Make sure nobody is peeking.</p>
+        <button type="button" class="gift" id="gift" aria-label="Open the gift">
+          <span class="lid"><span class="bow"></span></span><span class="box"></span>
+        </button>
+        <div class="tag" id="tag" hidden>
+          <p>You are Santa for</p>
+          <h2 id="friend"></h2>
+        </div>
+      </div>
+      <button type="button" class="link" id="logout">Log out</button>
+    </section>
+  </main>
+  <script src="class.js"></script>
+</body>
+</html>

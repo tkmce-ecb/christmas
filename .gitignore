@@ -1,0 +1,6 @@
+node_modules/
+.env
+private/
+*.docx
+seed_students.sql
+seed_students.json
