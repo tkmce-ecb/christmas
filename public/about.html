@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Play | Secret Santa</title>
+  <meta name="description" content="Learn how to participate in Secret Santa, register, discover your assigned friend and follow the gift exchange rules.">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    main {
+      max-width: 680px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 10vw, 4rem);
+    }
+
+    .guide-card {
+      margin-bottom: 20px;
+      padding: 28px;
+    }
+
+    .guide-card h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.65rem;
+      color: var(--pine);
+      margin-bottom: 14px;
+    }
+
+    .guide-card p {
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .step {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      padding: 18px 0;
+      border-bottom: 1px solid #dfd5bf;
+    }
+
+    .step:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .step-icon {
+      min-width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      border-radius: 14px;
+      background: #ece2cc;
+    }
+
+    .step h3 {
+      font-size: 1.05rem;
+      margin-bottom: 5px;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: .93rem;
+      opacity: .85;
+    }
+
+    .rules {
+      padding-left: 22px;
+    }
+
+    .rules li {
+      line-height: 1.65;
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+
+    .rules li::marker {
+      color: var(--berry);
+    }
+
+    .notice {
+      background: #e9eddf;
+      border-left: 4px solid var(--pine);
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 18px;
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+
+    details {
+      border-bottom: 1px solid #dfd5bf;
+      padding: 15px 0;
+    }
+
+    details:last-child {
+      border-bottom: none;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    details p {
+      margin: 12px 0 0;
+      font-size: .93rem;
+    }
+
+    .example {
+      background: #ece2cc;
+      padding: 18px;
+      border-radius: 14px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .example-person {
+      padding: 10px;
+      margin: 5px auto;
+      max-width: 200px;
+      border-radius: 10px;
+      background: var(--pine);
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .arrow {
+      color: var(--berry);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .back-button {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: .85rem;
+      opacity: .7;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 480px) {
+      .guide-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="garland" id="garland" aria-hidden="true"></div>
+
+  <main>
+
+    <header>
+      <p class="batch">Christmas 2026</p>
+
+      <h1>How to <em>Play</em></h1>
+
+      <p class="sub">
+        One classmate. One gift. One little Christmas secret.
+      </p>
+    </header>
+
+    <section class="card guide-card">
+
+      <h2>🎄 What is Secret Santa?</h2>
+
+      <p>
+        Secret Santa is a Christmas gift exchange where every
+        participant is randomly assigned another person from
+        their class.
+      </p>
+
+      <p>
+        Your mission is to surprise that person with a thoughtful
+        gift without revealing your identity until the gift exchange.
+      </p>
+
+      <div class="example">
+        <strong>Example of a Secret Santa draw</strong>
+
+        <div class="example-person">Alex</div>
+        <div class="arrow">↓ gives to</div>
+
+        <div class="example-person">Chris</div>
+        <div class="arrow">↓ gives to</div>
+
+        <div class="example-person">Sam</div>
+        <div class="arrow">↓ gives to</div>
+
+        <div class="example-person">Alex</div>
+      </div>
+
+      <div class="notice">
+        Everyone gives one gift and receives one gift when the
+        draw is completed and all participants take part.
+        Nobody is assigned to themselves.
+      </div>
+
+    </section>
+
+    <section class="card guide-card">
+
+      <h2>How does it work?</h2>
+
+      <div class="step">
+        <div class="step-icon">🔗</div>
+        <div>
+          <h3>1. Open your class link</h3>
+          <p>
+            Your class representative will share a unique
+            Secret Santa registration link with your class.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">📝</div>
+        <div>
+          <h3>2. Register yourself</h3>
+          <p>
+            Enter your real full name and create a secret
+            PIN containing 4 to 6 digits.
+            Remember your PIN for later.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">⏳</div>
+        <div>
+          <h3>3. Wait for the draw</h3>
+          <p>
+            Your class representative will review the
+            registrations and conduct the random draw.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">🔐</div>
+        <div>
+          <h3>4. Log in</h3>
+          <p>
+            Return to your class link and log in using
+            the same name and PIN you registered with.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">🎁</div>
+        <div>
+          <h3>5. Reveal your Christmas friend</h3>
+          <p>
+            Once the draw is ready, tap the gift box to
+            discover the person you have been assigned.
+            Keep their identity secret.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon">🎅</div>
+        <div>
+          <h3>6. Become their Secret Santa</h3>
+          <p>
+            Prepare a thoughtful gift and bring it on
+            the gift exchange day announced by your organiser.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="card guide-card">
+
+      <h2>📜 Rules of Secret Santa</h2>
+
+      <ol class="rules">
+
+        <li>
+          <strong>Participation is voluntary.</strong>
+          Register only if you genuinely want to participate.
+        </li>
+
+        <li>
+          <strong>Use your real name.</strong>
+          Do not register using another student's name,
+          fake names or duplicate registrations.
+        </li>
+
+        <li>
+          <strong>Protect your PIN.</strong>
+          Never share your secret PIN with anyone.
+        </li>
+
+        <li>
+          <strong>Keep your assigned friend a secret.</strong>
+          Do not reveal their name or share screenshots
+          of your assignment.
+        </li>
+
+        <li>
+          <strong>Respect the gift budget.</strong>
+          Follow the budget agreed upon by your class.
+          The thought matters more than the price.
+        </li>
+
+        <li>
+          <strong>Accept your assignment.</strong>
+          Do not demand a different friend simply because
+          you are unhappy with the draw.
+        </li>
+
+        <li>
+          <strong>Choose an appropriate gift.</strong>
+          Avoid offensive, embarrassing or hurtful gifts.
+        </li>
+
+        <li>
+          <strong>Honour your commitment.</strong>
+          If you register, make every effort to bring
+          your gift on the exchange day.
+        </li>
+
+        <li>
+          <strong>Inform your organiser if you cannot attend.</strong>
+          Let them know as early as possible, especially
+          before the draw.
+        </li>
+
+        <li>
+          <strong>Have fun!</strong>
+          Secret Santa is about friendship, kindness
+          and celebrating Christmas together.
+        </li>
+
+      </ol>
+
+    </section>
+
+    <section class="card guide-card">
+
+      <h2>Frequently asked questions</h2>
+
+      <details>
+        <summary>Can I be assigned to myself?</summary>
+        <p>
+          No. The system prevents self-assignment.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can two people receive the same assignment?</summary>
+        <p>
+          No. The system prevents duplicate recipients
+          within the same class.
+        </p>
+      </details>
+
+      <details>
+        <summary>Why can't I see my assigned friend yet?</summary>
+        <p>
+          Your class representative may not have
+          completed the draw. Log in again after
+          the organiser announces that it is ready.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I change my assigned friend?</summary>
+        <p>
+          No. Once you have received an assignment,
+          logging in again will show the same person.
+        </p>
+      </details>
+
+      <details>
+        <summary>What if I forget my PIN?</summary>
+        <p>
+          Contact your class representative. There is
+          currently no automatic PIN recovery feature.
+        </p>
+      </details>
+
+      <details>
+        <summary>What if I enter the wrong PIN too many times?</summary>
+        <p>
+          After five incorrect attempts, your login
+          is temporarily locked for ten minutes.
+        </p>
+      </details>
+
+      <details>
+        <summary>How much should I spend on a gift?</summary>
+        <p>
+          Follow the gift budget decided by your
+          class representative.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I register after the draw?</summary>
+        <p>
+          In the standard draw mode, registration closes
+          once the draw has been completed.
+          Contact your organiser if you missed it.
+        </p>
+      </details>
+
+      <details>
+        <summary>Will I know who is giving me a gift?</summary>
+        <p>
+          No. The student page only reveals the person
+          you are giving a gift to. Discovering your
+          own Secret Santa is part of the surprise.
+        </p>
+      </details>
+
+    </section>
+
+    <section class="card guide-card center">
+
+      <h2>Let the surprise begin! 🎁</h2>
+
+      <p>
+        Make someone's Christmas a little more special.
+      </p>
+
+      <a href="/" id="backLink" class="primary back-button">
+        Return to Secret Santa
+      </a>
+
+    </section>
+
+    <footer>
+      Made for Christmas celebrations at TKMCE.
+      <br>
+      Spread kindness. Keep the surprise.
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+
+  <script>
+    const classId = new URLSearchParams(
+      window.location.search
+    ).get('class');
+
+    if (classId) {
+      const backLink = document.getElementById('backLink');
+
+      backLink.href =
+        '/class.html?class=' + encodeURIComponent(classId);
+
+      backLink.textContent = 'Return to my class';
+    }
+  </script>
+
+</body>
+</html>
