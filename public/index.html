@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa</title>
+  <meta name="description" content="Create a Secret Santa class and share the link with your class.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Secret Santa">
+  <meta property="og:description" content="Create a Secret Santa class and share the link with your class.">
+  <meta property="og:image" content="https://secret-santa-vert-psi.vercel.app/preview.png">
+  <meta property="og:url" content="https://secret-santa-vert-psi.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="garland" id="garland" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="batch">Christmas 2026</p>
+      <h1>Secret <em>Santa</em></h1>
+      <p class="sub">Create a class. Share the link. Keep it secret.</p>
+    </header>
+
+    <section class="card" id="createCard">
+      <h2 style="font-family:Fraunces,Georgia,serif;font-size:1.5rem;margin-bottom:6px;text-align:center">Create a class</h2>
+      <p class="hint" style="margin-top:0;margin-bottom:10px">For class representatives.</p>
+      <form id="createForm" novalidate>
+        <label for="className">Class name</label>
+        <input id="className" placeholder="e.g. S4 ECE B" required>
+        <label for="adminPass">Class admin password</label>
+        <input id="adminPass" type="password" placeholder="At least 4 characters" required>
+        <button class="primary">Create class link</button>
+      </form>
+      <p class="msg" id="msg" role="status"></p>
+      <div id="created" hidden style="margin-top:18px;border:2px dashed #e9b95b99;border-radius:14px;padding:16px">
+        <p style="font-weight:700;margin-bottom:8px">Class created!</p>
+        <p class="hint" style="text-align:left;margin:0 0 8px">Share this student link:</p>
+        <input id="studentLink" readonly style="margin-bottom:10px">
+        <p class="hint" style="text-align:left;margin:0 0 8px">Organiser panel:</p>
+        <input id="adminLink" readonly style="margin-bottom:10px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a id="openStudent" class="link" href="#">Open student page</a>
+          <a id="openAdmin" class="link" href="#">Open organiser panel</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
