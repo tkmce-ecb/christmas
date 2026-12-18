@@ -5,16 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Secret Santa</title>
+  <title>Secret Santa | Dhara Union</title>
 
-  <meta name="description" content="Create a Secret Santa class and share the link with your class.">
+  <meta name="description" content="Celebrate Christmas with Dhara Union. Create a Secret Santa class and share the link with your classmates.">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Secret Santa">
-  <meta property="og:description" content="Create a Secret Santa class and share the link with your class.">
+  <meta property="og:title" content="Secret Santa | Dhara Union">
+  <meta property="og:description" content="One classmate. One gift. One Christmas secret.">
   <meta property="og:image" content="https://secret-santa-vert-psi.vercel.app/preview.png">
   <meta property="og:url" content="https://secret-santa-vert-psi.vercel.app/">
-
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
@@ -26,6 +25,39 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
+
+    /* Dhara Union branding */
+
+    body {
+      padding-top: 88px;
+    }
+
+    .union-brand {
+      position: absolute;
+      top: 30px;
+      right: 20px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .union-brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .union-brand span {
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: .5px;
+    }
+
+    /* Rules and instructions link */
+
     .guide-link {
       display: inline-flex;
       align-items: center;
@@ -47,6 +79,13 @@
       transform: translateY(-2px);
     }
 
+    .guide-link:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    /* Footer */
+
     .page-footer {
       margin-top: 28px;
       text-align: center;
@@ -54,22 +93,74 @@
       opacity: .65;
       line-height: 1.6;
     }
+
+    /* Mobile responsiveness */
+
+    @media (max-width: 480px) {
+
+      body {
+        padding-top: 78px;
+      }
+
+      .union-brand {
+        right: 12px;
+        top: 26px;
+        gap: 6px;
+      }
+
+      .union-brand img {
+        width: 26px;
+        height: 26px;
+      }
+
+      .union-brand span {
+        font-size: 11px;
+      }
+
+    }
+
   </style>
+
 </head>
 
 <body>
 
+  <!-- Dhara Union Branding -->
+
+  <div class="union-brand">
+
+    <img
+      src="/logo.png"
+      alt="Dhara Union logo"
+    >
+
+    <span>Dhara Union</span>
+
+  </div>
+
+  <!-- Christmas decorations -->
+
   <canvas id="snow" aria-hidden="true"></canvas>
 
-  <div class="garland" id="garland" aria-hidden="true"></div>
+  <div
+    class="garland"
+    id="garland"
+    aria-hidden="true"
+  ></div>
 
   <main>
 
+    <!-- Page header -->
+
     <header>
 
-      <p class="batch">Christmas 2026</p>
+      <p class="batch">
+        Christmas 2026
+      </p>
 
-      <h1>Secret <em>Santa</em></h1>
+      <h1>
+        Secret <em>Santa</em>
+      </h1>
 
       <p class="sub">
         Create a class. Share the link. Keep it secret.
@@ -81,19 +172,27 @@
 
     </header>
 
+    <!-- Create class section -->
+
     <section class="card" id="createCard">
 
       <h2 style="font-family:Fraunces,Georgia,serif;font-size:1.5rem;margin-bottom:6px;text-align:center">
+
         Create a class
+
       </h2>
 
       <p class="hint" style="margin-top:0;margin-bottom:10px">
+
         For class representatives.
+
       </p>
 
       <form id="createForm" novalidate>
 
-        <label for="className">Class name</label>
+        <label for="className">
+          Class name
+        </label>
 
         <input
           id="className"
@@ -109,16 +208,23 @@
           id="adminPass"
           type="password"
           placeholder="At least 4 characters"
+          autocomplete="new-password"
           required
         >
 
-        <button class="primary">
+        <button class="primary" type="submit">
+
           Create class link
+
         </button>
 
       </form>
 
+      <!-- Status messages -->
+
       <p class="msg" id="msg" role="status"></p>
+
+      <!-- Generated class links -->
 
       <div
         id="created"
@@ -130,8 +236,13 @@
           Class created!
         </p>
 
-        <p class="hint" style="text-align:left;margin:0 0 8px">
+        <p
+          class="hint"
+          style="text-align:left;margin:0 0 8px"
+        >
+
           Share this student link:
+
         </p>
 
         <input
@@ -140,8 +251,13 @@
           style="margin-bottom:10px"
         >
 
-        <p class="hint" style="text-align:left;margin:0 0 8px">
+        <p
+          class="hint"
+          style="text-align:left;margin:0 0 8px"
+        >
+
           Organiser panel:
+
         </p>
 
         <input
@@ -152,12 +268,24 @@
 
         <div style="display:flex;gap:10px;flex-wrap:wrap">
 
-          <a id="openStudent" class="link" href="#">
+          <a
+            id="openStudent"
+            class="link"
+            href="#"
+          >
+
             Open student page
+
           </a>
 
-          <a id="openAdmin" class="link" href="#">
+          <a
+            id="openAdmin"
+            class="link"
+            href="#"
+          >
+
             Open organiser panel
+
           </a>
 
         </div>
@@ -166,9 +294,18 @@
 
     </section>
 
+    <!-- Footer -->
+
     <footer class="page-footer">
-      <p>Christmas 2026 · TKMCE</p>
-      <p>Spread kindness. Keep the surprise. 🎄</p>
+
+      <p>
+        Christmas 2026 · Dhara Union · TKMCE
+      </p>
+
+      <p>
+        Spread kindness. Keep the surprise. 🎄
+      </p>
+
     </footer>
 
   </main>
