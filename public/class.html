@@ -10,12 +10,19 @@
     content="width=device-width, initial-scale=1"
   >
 
-  <title>Secret Santa</title>
+  <title>Secret Santa | Dhara Union</title>
 
   <meta
     name="description"
-    content="Register for your class Secret Santa and discover your Christmas friend."
+    content="Join your class Secret Santa, discover your Christmas friend and celebrate Christmas with Dhara Union."
   >
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Secret Santa | Dhara Union">
+  <meta property="og:description" content="One classmate. One gift. Keep it secret.">
+  <meta property="og:image" content="https://secret-santa-vert-psi.vercel.app/preview.png">
+
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 
@@ -26,6 +33,39 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
+
+    /* Dhara Union branding */
+
+    body {
+      padding-top: 88px;
+    }
+
+    .union-brand {
+      position: absolute;
+      top: 30px;
+      right: 20px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .union-brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .union-brand span {
+      font-family: "DM Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: .5px;
+    }
+
+    /* Rules and instructions link */
+
     .guide-link {
       display: inline-flex;
       align-items: center;
@@ -47,6 +87,13 @@
       transform: translateY(-2px);
     }
 
+    .guide-link:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    /* Footer */
+
     .page-footer {
       margin-top: 28px;
       text-align: center;
@@ -54,37 +101,102 @@
       opacity: .65;
       line-height: 1.6;
     }
+
+    /* Mobile responsiveness */
+
+    @media (max-width: 480px) {
+
+      body {
+        padding-top: 78px;
+      }
+
+      .union-brand {
+        right: 12px;
+        top: 26px;
+        gap: 6px;
+      }
+
+      .union-brand img {
+        width: 26px;
+        height: 26px;
+      }
+
+      .union-brand span {
+        font-size: 11px;
+      }
+
+    }
+
   </style>
 
 </head>
 
 <body>
 
+  <!-- Dhara Union branding -->
+
+  <div class="union-brand">
+
+    <img
+      src="/logo.png"
+      alt="Dhara Union logo"
+    >
+
+    <span>Dhara Union</span>
+
+  </div>
+
+  <!-- Christmas decorations -->
+
   <canvas id="snow" aria-hidden="true"></canvas>
 
-  <div class="garland" id="garland" aria-hidden="true"></div>
+  <div
+    class="garland"
+    id="garland"
+    aria-hidden="true"
+  ></div>
 
   <main>
+
+    <!-- Page header -->
 
     <header>
 
       <p class="batch" id="classLabel">
+
         Secret Santa
+
       </p>
 
-      <h1>Secret <em>Santa</em></h1>
+      <h1>
+
+        Secret <em>Santa</em>
+
+      </h1>
 
       <p class="sub">
+
         One classmate. One gift. Keep it secret.
+
       </p>
 
-      <a id="aboutLink" href="/about.html" class="guide-link">
+      <a
+        id="aboutLink"
+        href="/about.html"
+        class="guide-link"
+      >
+
         📖 How to Play &amp; Rules →
+
       </a>
 
     </header>
 
+    <!-- Registration and authentication -->
+
     <section class="card" id="auth">
+
+      <!-- Registration and login tabs -->
 
       <div class="tabs" role="tablist">
 
@@ -94,7 +206,9 @@
           id="tab-register"
           aria-selected="true"
         >
+
           Register
+
         </button>
 
         <button
@@ -103,17 +217,21 @@
           id="tab-login"
           aria-selected="false"
         >
+
           Log in
+
         </button>
 
       </div>
 
-      <!-- Student registration -->
+      <!-- Registration form -->
 
       <form id="register" novalidate>
 
         <label for="name">
+
           Your full name
+
         </label>
 
         <input
@@ -125,7 +243,9 @@
         >
 
         <label for="pin1">
+
           Create a secret PIN (4 to 6 digits)
+
         </label>
 
         <input
@@ -138,7 +258,9 @@
         >
 
         <label for="pin2">
+
           Type the PIN again
+
         </label>
 
         <input
@@ -150,23 +272,29 @@
           required
         >
 
-        <button class="primary">
+        <button type="submit" class="primary">
+
           Count me in
+
         </button>
 
         <p class="hint">
+
           Register only if you want to take part.
           Joining is your choice.
+
         </p>
 
       </form>
 
-      <!-- Student login -->
+      <!-- Login form -->
 
       <form id="login" novalidate hidden>
 
         <label for="loginName">
+
           Your name
+
         </label>
 
         <input
@@ -178,7 +306,9 @@
         >
 
         <label for="pin">
+
           Secret PIN
+
         </label>
 
         <input
@@ -190,37 +320,61 @@
           required
         >
 
-        <button class="primary">
+        <button type="submit" class="primary">
+
           Find my friend
+
         </button>
 
       </form>
 
-      <p class="msg" id="msg" role="status"></p>
+      <!-- Status and validation messages -->
+
+      <p
+        class="msg"
+        id="msg"
+        role="status"
+      ></p>
 
     </section>
 
-    <!-- Student result -->
+    <!-- Student results -->
 
-    <section class="card center" id="result" hidden>
+    <section
+      class="card center"
+      id="result"
+      hidden
+    >
+
+      <!-- Personal greeting -->
 
       <p class="hello">
+
         Ho ho, <strong id="me"></strong>
+
       </p>
 
-      <!-- Waiting for draw -->
+      <!-- Draw waiting state -->
 
       <div id="waiting" hidden>
 
-        <div class="bauble" aria-hidden="true">
+        <div
+          class="bauble"
+          aria-hidden="true"
+        >
+
           ❄
+
         </div>
 
         <p id="wait-text"></p>
 
         <p class="hint">
+
           Registered so far:
+
           <strong id="count"></strong>
+
         </p>
 
       </div>
@@ -230,8 +384,10 @@
       <div id="ready" hidden>
 
         <p id="tap-text">
+
           Your friend is inside.
           Make sure nobody is peeking.
+
         </p>
 
         <button
@@ -242,16 +398,28 @@
         >
 
           <span class="lid">
+
             <span class="bow"></span>
+
           </span>
 
           <span class="box"></span>
 
         </button>
 
-        <div class="tag" id="tag" hidden>
+        <!-- Assigned Christmas friend -->
 
-          <p>You are Santa for</p>
+        <div
+          class="tag"
+          id="tag"
+          hidden
+        >
+
+          <p>
+
+            You are Santa for
+
+          </p>
 
           <h2 id="friend"></h2>
 
@@ -259,40 +427,68 @@
 
       </div>
 
-      <button type="button" class="link" id="logout">
+      <!-- Logout -->
+
+      <button
+        type="button"
+        class="link"
+        id="logout"
+      >
+
         Log out
+
       </button>
 
     </section>
 
+    <!-- Footer -->
+
     <footer class="page-footer">
 
-      <p>Christmas 2026 · TKMCE</p>
+      <p>
 
-      <p>Spread kindness. Keep the surprise. 🎄</p>
+        Christmas 2026 · Dhara Union · TKMCE
+
+      </p>
+
+      <p>
+
+        Spread kindness. Keep the surprise. 🎄
+
+      </p>
 
     </footer>
 
   </main>
 
+  <!-- Existing application JavaScript -->
+
   <script src="class.js"></script>
 
-  <!-- Preserve the class link when opening the guide -->
+  <!-- Preserve class ID when opening the rules page -->
 
   <script>
+
     (() => {
+
       const currentClass = new URLSearchParams(
         window.location.search
       ).get('class');
 
-      const aboutLink = document.getElementById('aboutLink');
+      const aboutLink = document.getElementById(
+        'aboutLink'
+      );
 
       if (currentClass && aboutLink) {
+
         aboutLink.href =
           '/about.html?class=' +
           encodeURIComponent(currentClass);
+
       }
+
     })();
+
   </script>
 
 </body>
